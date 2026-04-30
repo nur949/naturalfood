@@ -3,8 +3,9 @@ generator client {
 }
 
 datasource db {
-  provider = "mongodb"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 enum Role {
@@ -31,7 +32,7 @@ enum PixelEventName {
 }
 
 model User {
-  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  id           String   @id @default(cuid())
   email        String   @unique
   passwordHash String
   name         String?
@@ -43,7 +44,7 @@ model User {
 }
 
 model Order {
-  id              String        @id @default(auto()) @map("_id") @db.ObjectId
+  id              String        @id @default(cuid())
   orderNumber     String        @unique
   fullName        String
   phone           String
@@ -58,7 +59,7 @@ model Order {
   isDuplicate     Boolean       @default(false)
   isSuspicious    Boolean       @default(false)
   fraudScore      Int           @default(0)
-  duplicateOfId   String?       @db.ObjectId
+  duplicateOfId   String?
   similarOrderIds Json          @default("[]")
   ipAddress       String?
   userAgent       String?
@@ -88,9 +89,9 @@ model Order {
 }
 
 model OrderStatusLog {
-  id        String      @id @default(auto()) @map("_id") @db.ObjectId
-  orderId   String      @db.ObjectId
-  userId    String?     @db.ObjectId
+  id        String      @id @default(cuid())
+  orderId   String
+  userId    String?
   from      OrderStatus?
   to        OrderStatus
   note      String?
@@ -103,7 +104,7 @@ model OrderStatusLog {
 }
 
 model VisitorLog {
-  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  id         String   @id @default(cuid())
   sessionId  String
   ipAddress  String?
   userAgent  String?
@@ -121,8 +122,8 @@ model VisitorLog {
 }
 
 model FraudCheck {
-  id                  String   @id @default(auto()) @map("_id") @db.ObjectId
-  orderId             String   @unique @db.ObjectId
+  id                  String   @id @default(cuid())
+  orderId             String   @unique
   duplicatePhone      Boolean  @default(false)
   similarAddress      Boolean  @default(false)
   rapidIpOrders       Int      @default(0)
@@ -137,7 +138,7 @@ model FraudCheck {
 }
 
 model Settings {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  id        String   @id @default(cuid())
   key       String   @unique @default("global")
   shopName  String   @default("Organic Halua")
   productName String @default("Organic Halua Combo")
@@ -155,10 +156,10 @@ model Settings {
 }
 
 model PixelEvent {
-  id           String         @id @default(auto()) @map("_id") @db.ObjectId
+  id           String         @id @default(cuid())
   eventName    PixelEventName
   eventId      String         @unique
-  orderId      String?        @db.ObjectId
+  orderId      String?
   sessionId    String?
   payload      Json
   sentToMeta   Boolean        @default(false)

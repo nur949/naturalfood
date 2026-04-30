@@ -1,14 +1,18 @@
 export function isDatabaseConfigured() {
-  const url = process.env.DATABASE_URL;
-  return Boolean(
-    url &&
-      url.startsWith("mongodb") &&
-      !url.includes("USER:PASSWORD") &&
-      !url.includes("CLUSTER.mongodb.net") &&
-      !url.includes("/DATABASE")
-  );
+  return isPostgresUrlConfigured(process.env.DATABASE_URL) && isPostgresUrlConfigured(process.env.DIRECT_URL);
 }
 
 export function databaseSetupMessage() {
-  return "Database is not configured. Add a real MongoDB Atlas DATABASE_URL in .env.";
+  return "Database is not configured. Add a real Neon PostgreSQL DATABASE_URL and DIRECT_URL in .env.";
+}
+
+function isPostgresUrlConfigured(url: string | undefined) {
+  return Boolean(
+    url &&
+      (url.startsWith("postgresql://") || url.startsWith("postgres://")) &&
+      !url.includes("USER:PASSWORD") &&
+      !url.includes("HOST") &&
+      !url.includes("DATABASE") &&
+      !url.includes("YOUR_NEON")
+  );
 }

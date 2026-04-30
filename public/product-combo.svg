@@ -1,0 +1,57 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1024" fill="white"/>
+  <g opacity=".78" stroke="#5D8F37" stroke-width="5">
+    <path d="M2 0C50 39 93 89 123 158"/>
+    <path d="M0 34C57 50 109 77 151 116"/>
+    <path d="M1 72C58 77 117 96 166 129"/>
+    <path d="M5 115C62 113 124 126 177 153"/>
+    <path d="M989 1C942 39 901 90 873 158"/>
+    <path d="M1024 35C967 50 916 78 876 116"/>
+    <path d="M1024 74C967 78 910 96 862 130"/>
+    <path d="M1018 116C962 114 902 127 851 154"/>
+  </g>
+  <rect x="205" y="40" width="579" height="51" fill="#0C6D21"/>
+  <rect x="205" y="91" width="579" height="73" fill="#A10000"/>
+  <text x="494" y="80" text-anchor="middle" font-family="Arial" font-size="45" font-weight="900" fill="white">৫০০ গ্রাম হালুয়া</text>
+  <text x="494" y="145" text-anchor="middle" font-family="Arial" font-size="52" font-weight="900" fill="#FFF200">৩০ মিলি ম্যাসেজ অয়েল</text>
+  <text x="512" y="214" text-anchor="middle" font-family="Arial" font-size="54" font-weight="900" fill="#C90000">সা’ইজ ও স’ময় দুটোই বৃদ্ধি করবে</text>
+
+  <ellipse cx="516" cy="840" rx="292" ry="54" fill="#000" opacity=".18"/>
+  <ellipse cx="510" cy="816" rx="310" ry="57" fill="#E8B15B"/>
+  <ellipse cx="510" cy="804" rx="282" ry="34" fill="#D5963B"/>
+
+  <rect x="286" y="246" width="330" height="594" rx="72" fill="#80511A"/>
+  <rect x="310" y="266" width="283" height="552" rx="52" fill="#A86825"/>
+  <path d="M291 279H611V336C518 354 405 354 291 336V279Z" fill="#C47E22"/>
+  <path d="M304 246H597V300C510 317 400 317 304 300V246Z" fill="#D48926"/>
+  <rect x="316" y="219" width="269" height="52" rx="9" fill="#E19B32"/>
+  <path d="M316 219H585V251H316V219Z" fill="#F0A838"/>
+  <g stroke="#B86A20" stroke-width="4" opacity=".75">
+    <path d="M329 229H572"/><path d="M329 239H572"/><path d="M329 249H572"/><path d="M329 259H572"/>
+  </g>
+
+  <path d="M327 430C370 382 520 384 577 428V742C514 784 386 784 327 742V430Z" fill="#F9FAF0"/>
+  <path d="M327 430C365 390 520 390 577 428L533 500C484 470 405 468 365 499L327 430Z" fill="#fff"/>
+  <path d="M327 430L365 499L327 742V430Z" fill="#D92318"/>
+  <path d="M577 428L533 500L577 742V428Z" fill="#D92318"/>
+  <path d="M365 499C405 468 484 470 533 500L577 742H327L365 499Z" fill="#005E48"/>
+  <path d="M382 474C427 449 487 451 524 475L508 510C474 496 430 495 397 510L382 474Z" fill="#fff"/>
+  <text x="453" y="485" text-anchor="middle" font-family="Arial" font-size="54" font-weight="900" fill="#126A3A" font-style="italic">Organic</text>
+  <text x="453" y="523" text-anchor="middle" font-family="Arial" font-size="20" font-weight="900" fill="#126A3A">FOOD</text>
+  <text x="453" y="588" text-anchor="middle" font-family="Arial" font-size="57" font-weight="900" fill="#C90000">হালুয়ায়ে</text>
+  <text x="453" y="657" text-anchor="middle" font-family="Arial" font-size="61" font-weight="900" fill="#0F1530">মোহাব্বত</text>
+  <text x="453" y="706" text-anchor="middle" font-family="Arial" font-size="25" font-weight="800" fill="#333">প্রাকৃতিক অর্গানিক করুন</text>
+  <circle cx="457" cy="753" r="43" fill="#FEF12F"/>
+  <text x="457" y="744" text-anchor="middle" font-family="Arial" font-size="25" font-weight="900" fill="#111">100%</text>
+  <text x="457" y="775" text-anchor="middle" font-family="Arial" font-size="25" font-weight="900" fill="#111">Fresh</text>
+  <circle cx="340" cy="706" r="27" fill="#F5F8EA"/>
+  <circle cx="340" cy="706" r="20" fill="#2E7B34"/>
+
+  <rect x="628" y="470" width="119" height="335" rx="22" fill="#184A91"/>
+  <path d="M650 420H726L741 475H634L650 420Z" fill="#EAF9FF"/>
+  <rect x="638" y="498" width="97" height="226" rx="9" fill="#143780"/>
+  <text x="687" y="541" text-anchor="middle" font-family="Arial" font-size="29" font-weight="900" fill="#FFE500">NIGHT</text>
+  <text x="687" y="584" text-anchor="middle" font-family="Arial" font-size="34" font-weight="900" fill="#FF3B2F">POWER</text>
+  <rect x="652" y="624" width="70" height="76" rx="6" fill="#EDE9E2"/>
+  <circle cx="687" cy="660" r="22" fill="#B99B8C"/>
+</svg>

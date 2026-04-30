@@ -1,0 +1,91 @@
+import Link from "next/link";
+import type { Prisma } from "@prisma/client";
+import { OrderStatus, type OrderStatus as OrderStatusType } from "@/lib/prisma-values";
+import { requireAdmin } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { formatBDT } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { StatusBadge } from "@/components/admin/status-badge";
+
+export const dynamic = "force-dynamic";
+
+export default async function OrdersPage({
+  searchParams
+}: {
+  searchParams: Promise<{ q?: string; status?: OrderStatusType }>;
+}) {
+  await requireAdmin();
+  const params = await searchParams;
+  const where: Prisma.OrderWhereInput = {
+    ...(params.status ? { status: params.status } : {}),
+    ...(params.q
+      ? {
+          OR: [
+            { phone: { contains: params.q, mode: "insensitive" } },
+            { fullName: { contains: params.q, mode: "insensitive" } },
+            { orderNumber: { contains: params.q, mode: "insensitive" } }
+          ]
+        }
+      : {})
+  };
+  const orders = await prisma.order.findMany({ where, orderBy: { createdAt: "desc" }, take: 100 });
+
+  return (
+    <div className="grid gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-3xl font-black">Orders</h1>
+          <p className="text-muted-foreground">Search, filter, update and export COD orders.</p>
+        </div>
+        <Button asChild variant="outline"><a href="/api/admin/export">Export CSV</a></Button>
+      </div>
+      <Card>
+        <CardContent className="p-4">
+          <form className="grid gap-3 sm:grid-cols-[1fr_220px_auto]">
+            <Input name="q" placeholder="Search phone, name, order ID" defaultValue={params.q} />
+            <select name="status" defaultValue={params.status ?? ""} className="h-11 rounded-md border bg-white px-3 text-sm">
+              <option value="">All statuses</option>
+              {Object.values(OrderStatus).map((status) => <option key={status} value={status}>{status}</option>)}
+            </select>
+            <Button>Filter</Button>
+          </form>
+        </CardContent>
+      </Card>
+      <Card>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Order</TableHead>
+              <TableHead>Customer</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>Fraud</TableHead>
+              <TableHead>Total</TableHead>
+              <TableHead></TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {orders.map((order) => (
+              <TableRow key={order.id}>
+                <TableCell>
+                  <div className="font-bold">{order.orderNumber}</div>
+                  <div className="text-xs text-muted-foreground">{order.createdAt.toLocaleString()}</div>
+                </TableCell>
+                <TableCell>
+                  <div className="font-bold">{order.fullName}</div>
+                  <div className="text-xs text-muted-foreground">{order.phone} | {order.district}</div>
+                </TableCell>
+                <TableCell><StatusBadge status={order.status} /></TableCell>
+                <TableCell>{order.fraudScore}%</TableCell>
+                <TableCell>{formatBDT(order.total)}</TableCell>
+                <TableCell><Button asChild size="sm"><Link href={`/admin/orders/${order.id}`}>Open</Link></Button></TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </Card>
+    </div>
+  );
+}

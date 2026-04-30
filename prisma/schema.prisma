@@ -1,0 +1,172 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  STAFF
+}
+
+enum OrderStatus {
+  NEW
+  DUPLICATE
+  SUSPICIOUS
+  CONFIRMED
+  PROCESSING
+  DELIVERED
+  CANCELLED
+}
+
+enum PixelEventName {
+  PAGE_VIEW
+  VIEW_CONTENT
+  INITIATE_CHECKOUT
+  LEAD
+  PURCHASE
+}
+
+model User {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  email        String   @unique
+  passwordHash String
+  name         String?
+  role         Role     @default(ADMIN)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  statusLogs OrderStatusLog[]
+}
+
+model Order {
+  id              String        @id @default(auto()) @map("_id") @db.ObjectId
+  orderNumber     String        @unique
+  fullName        String
+  phone           String
+  address         String
+  district        String
+  quantity        Int           @default(1)
+  note            String?
+  unitPrice       Int
+  deliveryFee     Int           @default(0)
+  total           Int
+  status          OrderStatus   @default(NEW)
+  isDuplicate     Boolean       @default(false)
+  isSuspicious    Boolean       @default(false)
+  fraudScore      Int           @default(0)
+  duplicateOfId   String?       @db.ObjectId
+  similarOrderIds Json          @default("[]")
+  ipAddress       String?
+  userAgent       String?
+  deviceHash      String?
+  source          String?
+  fbclid          String?
+  utmSource       String?
+  utmCampaign     String?
+  utmContent      String?
+  utmMedium       String?
+  adminNote       String?
+  confirmedAt     DateTime?
+  deliveredAt     DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  statusLogs OrderStatusLog[]
+  fraudCheck FraudCheck?
+  pixelEvents PixelEvent[]
+
+  @@index([phone])
+  @@index([status])
+  @@index([createdAt])
+  @@index([district])
+  @@index([ipAddress, createdAt])
+  @@index([deviceHash, createdAt])
+}
+
+model OrderStatusLog {
+  id        String      @id @default(auto()) @map("_id") @db.ObjectId
+  orderId   String      @db.ObjectId
+  userId    String?     @db.ObjectId
+  from      OrderStatus?
+  to        OrderStatus
+  note      String?
+  createdAt DateTime    @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  user  User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+}
+
+model VisitorLog {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  sessionId  String
+  ipAddress  String?
+  userAgent  String?
+  deviceHash String?
+  path       String
+  referrer   String?
+  fbclid     String?
+  utmSource  String?
+  utmCampaign String?
+  createdAt  DateTime @default(now())
+
+  @@index([sessionId])
+  @@index([createdAt])
+  @@index([ipAddress, createdAt])
+}
+
+model FraudCheck {
+  id                  String   @id @default(auto()) @map("_id") @db.ObjectId
+  orderId             String   @unique @db.ObjectId
+  duplicatePhone      Boolean  @default(false)
+  similarAddress      Boolean  @default(false)
+  rapidIpOrders       Int      @default(0)
+  rapidDeviceOrders   Int      @default(0)
+  honeypotTriggered   Boolean  @default(false)
+  rateLimitTriggered  Boolean  @default(false)
+  score               Int
+  reasons             Json     @default("[]")
+  createdAt           DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Settings {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  key       String   @unique @default("global")
+  shopName  String   @default("Organic Halua")
+  productName String @default("Organic Halua Combo")
+  unitPrice Int      @default(1200)
+  compareAtPrice Int @default(1800)
+  deliveryFee Int    @default(0)
+  lowStockCount Int  @default(27)
+  whatsappNumber String?
+  pixelId   String?
+  gaId      String?
+  siteContent Json    @default("{}")
+  smsEnabled Boolean @default(true)
+  adminSmsEnabled Boolean @default(false)
+  updatedAt DateTime @updatedAt
+}
+
+model PixelEvent {
+  id           String         @id @default(auto()) @map("_id") @db.ObjectId
+  eventName    PixelEventName
+  eventId      String         @unique
+  orderId      String?        @db.ObjectId
+  sessionId    String?
+  payload      Json
+  sentToMeta   Boolean        @default(false)
+  metaResponse Json?
+  createdAt    DateTime       @default(now())
+
+  order Order? @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([eventName])
+  @@index([createdAt])
+}

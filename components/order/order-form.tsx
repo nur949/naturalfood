@@ -42,7 +42,6 @@ export function OrderForm({ content, productName, productImage, unitPrice, deliv
         fullName: payload.fullName,
         address: payload.address,
         phone: payload.phone,
-        district: "Bangladesh",
         quantity: 1,
         note: "",
         website: payload.website,

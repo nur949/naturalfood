@@ -23,6 +23,7 @@
     "class-variance-authority": "latest",
     "clsx": "latest",
     "date-fns": "latest",
+    "dotenv": "^17.4.2",
     "lucide-react": "latest",
     "mongoose": "^9.6.1",
     "next": "latest",
@@ -36,7 +37,7 @@
     "zod": "latest"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "latest",
+    "@eslint/eslintrc": "^3.3.5",
     "@tailwindcss/postcss": "latest",
     "@types/bcryptjs": "latest",
     "@types/node": "latest",

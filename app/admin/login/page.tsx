@@ -16,22 +16,45 @@ async function login(formData: FormData) {
 
 export default function LoginPage() {
   return (
-    <main className="grid min-h-svh place-items-center bg-[#073f2b] p-5">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle className="text-2xl">Admin Login</CardTitle>
+    <main className="min-h-svh grid place-items-center bg-[#073f2b] px-5 py-10">
+      <Card className="w-full max-w-md rounded-[2rem] border border-white/10 bg-white text-slate-900 shadow-2xl shadow-slate-950/30">
+        <CardHeader className="gap-3 px-8 pt-8">
+          <div className="space-y-2 text-center">
+            <CardTitle className="text-3xl">Admin Login</CardTitle>
+            <p className="text-sm text-slate-500">Secure access to your dashboard and order management.</p>
+          </div>
         </CardHeader>
-        <CardContent>
-          <form action={login} className="grid gap-4">
-            <div className="grid gap-2">
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" name="email" type="email" autoComplete="email" required />
+        <CardContent className="px-8 pb-8 pt-0">
+          <form action={login} className="grid gap-5">
+            <div className="grid gap-3">
+              <Label htmlFor="email" className="text-slate-700">
+                Email
+              </Label>
+              <Input
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                className="border-slate-200 bg-white text-slate-900 shadow-sm"
+              />
             </div>
-            <div className="grid gap-2">
-              <Label htmlFor="password">Password</Label>
-              <Input id="password" name="password" type="password" autoComplete="current-password" required />
+            <div className="grid gap-3">
+              <Label htmlFor="password" className="text-slate-700">
+                Password
+              </Label>
+              <Input
+                id="password"
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                required
+                className="border-slate-200 bg-white text-slate-900 shadow-sm"
+              />
             </div>
-            <Button className="w-full">Login</Button>
+            <Button className="w-full bg-[#0f4f36] text-white shadow-lg shadow-[#0f4f36]/15 hover:bg-[#0e4531]">
+              Login
+            </Button>
           </form>
         </CardContent>
       </Card>

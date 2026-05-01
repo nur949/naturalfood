@@ -8,7 +8,6 @@ export const orderSchema = z.object({
     "বাংলাদেশি ১১ ডিজিট মোবাইল নম্বর দিন"
   ),
   address: z.string().trim().min(10, "সম্পূর্ণ ঠিকানা দিন").max(300),
-  district: z.string().trim().min(2, "এলাকা / জেলা দিন").max(80),
   quantity: z.coerce.number().int().min(1).max(10),
   note: z.string().trim().max(240).optional().or(z.literal("")),
   website: z.string().max(0).optional(),

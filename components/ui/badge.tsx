@@ -7,6 +7,7 @@ const badgeVariants = cva("inline-flex items-center rounded-full px-2.5 py-1 tex
     variant: {
       default: "bg-primary text-primary-foreground",
       secondary: "bg-secondary text-secondary-foreground",
+      info: "bg-sky-100 text-sky-800",
       warning: "bg-amber-100 text-amber-800",
       danger: "bg-red-100 text-red-700",
       muted: "bg-muted text-muted-foreground"

@@ -74,7 +74,7 @@ export const defaultSiteContent: SiteContent = {
     "আর ম্যাসেজ অয়েল টি প্রতিদিন রাতে, আপনার বিশেষ অঙ্গে, নিচ থেকে উপরের ভেতরে ২/৩ মিনিট মালিশ করবেন।"
   ],
   trustNote: "*** ফ্রি হোম ডেলিভারি সুবিধা। ফ্রি হেলথ টিপস। প্রোডাক্ট হাতে পেয়ে কোয়ালিটি যাচাই করে\nপেমেন্ট করার সুবিধা। আমরা সুনাম ও বিশ্বাসে ব্যবসা করি তাই প্রতারিত হওয়ার ভয় নেই।",
-  footerText: "Copyright © 2025 Sotota Organic",
+  footerText: "Copyright © 2025 Natural Food",
   contactLabel: "Contact us",
   contactPhone: "01800000000",
   validationErrorText: "অর্ডার সাবমিট হয়নি"

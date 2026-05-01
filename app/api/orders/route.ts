@@ -8,6 +8,22 @@ import { orderSchema } from "@/lib/validators";
 import { recordPixelEvent } from "@/lib/tracking";
 import { sendAdminSms, sendOrderSms } from "@/lib/sms";
 import { databaseSetupMessage, isDatabaseConfigured } from "@/lib/db-config";
+import { districts } from "@/lib/districts";
+
+function extractDistrictFromAddress(address: string) {
+  const cleaned = address.replace(/\s+/g, " ").trim().toLowerCase();
+
+  const match = districts.find((district) => cleaned.includes(district.toLowerCase()));
+  if (match) return match;
+
+  const segments = cleaned.split(/[,;]+/).map((segment) => segment.trim()).filter(Boolean);
+  if (segments.length > 1) {
+    return segments[segments.length - 1];
+  }
+
+  const words = cleaned.split(" ").filter(Boolean);
+  return words.slice(-2).join(" ") || cleaned;
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -58,7 +74,7 @@ export async function POST(request: NextRequest) {
         fullName: parsed.data.fullName,
         phone: parsed.data.phone,
         address: parsed.data.address,
-        district: parsed.data.district,
+        district: extractDistrictFromAddress(parsed.data.address),
         quantity: parsed.data.quantity,
         note: parsed.data.note || null,
         unitPrice: settings.unitPrice,

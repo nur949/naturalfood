@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { formatBDT } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -31,7 +32,7 @@ export default async function OrdersPage({
         }
       : {})
   };
-  const orders = await prisma.order.findMany({ where, orderBy: { createdAt: "desc" }, take: 100 });
+  const orders = await prisma.order.findMany({ where, orderBy: { createdAt: "asc" }, take: 100 });
 
   return (
     <div className="grid gap-6">
@@ -58,6 +59,7 @@ export default async function OrdersPage({
         <Table>
           <TableHeader>
             <TableRow>
+              <TableHead>#</TableHead>
               <TableHead>Order</TableHead>
               <TableHead>Customer</TableHead>
               <TableHead>Status</TableHead>
@@ -67,22 +69,30 @@ export default async function OrdersPage({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {orders.map((order) => (
-              <TableRow key={order.id}>
-                <TableCell>
-                  <div className="font-bold">{order.orderNumber}</div>
-                  <div className="text-xs text-muted-foreground">{order.createdAt.toLocaleString()}</div>
-                </TableCell>
-                <TableCell>
-                  <div className="font-bold">{order.fullName}</div>
-                  <div className="text-xs text-muted-foreground">{order.phone} | {order.district}</div>
-                </TableCell>
-                <TableCell><StatusBadge status={order.status} /></TableCell>
-                <TableCell>{order.fraudScore}%</TableCell>
-                <TableCell>{formatBDT(order.total)}</TableCell>
-                <TableCell><Button asChild size="sm"><Link href={`/admin/orders/${order.id}`}>Open</Link></Button></TableCell>
-              </TableRow>
-            ))}
+            {orders.map((order, index) => {
+              const isFraud = order.isDuplicate || order.isSuspicious || order.fraudScore > 0;
+              return (
+                <TableRow key={order.id}>
+                  <TableCell>{index + 1}</TableCell>
+                  <TableCell>
+                    <div className="font-bold">{order.orderNumber}</div>
+                    <div className="text-xs text-muted-foreground">{order.createdAt.toLocaleString()}</div>
+                  </TableCell>
+                  <TableCell>
+                    <div className="font-bold">{order.fullName}</div>
+                    <div className="text-xs text-muted-foreground">{order.phone} | {order.district}</div>
+                  </TableCell>
+                  <TableCell><StatusBadge status={order.status} /></TableCell>
+                  <TableCell>
+                    <Badge variant={isFraud ? "danger" : "info"}>
+                      {isFraud ? `Fraud ${order.fraudScore}%` : "Real"}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>{formatBDT(order.total)}</TableCell>
+                  <TableCell><Button asChild size="sm"><Link href={`/admin/orders/${order.id}`}>Open</Link></Button></TableCell>
+                </TableRow>
+              );
+            })}
           </TableBody>
         </Table>
       </Card>

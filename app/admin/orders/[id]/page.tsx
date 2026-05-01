@@ -18,10 +18,10 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
   if (!order) notFound();
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+    <div className="grid gap-6 md:grid-cols-[1fr_360px]">
       <div className="grid gap-6">
         <div>
-          <h1 className="text-3xl font-black">{order.orderNumber}</h1>
+          <h1 className="text-2xl sm:text-3xl font-black break-words">{order.orderNumber}</h1>
           <div className="mt-2"><StatusBadge status={order.status} /></div>
         </div>
         <Card>
@@ -48,8 +48,8 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
           <CardContent className="grid gap-3">
             {order.statusLogs.map((log) => (
               <div key={log.id} className="rounded-md border p-3">
-                <div className="font-bold">{log.from ?? "CREATED"} {"->"} {log.to}</div>
-                <p className="text-sm text-muted-foreground">{log.note ?? "No note"} | {log.createdAt.toLocaleString()}</p>
+                <div className="font-bold text-sm sm:text-base">{log.from ?? "CREATED"} {"->"} {log.to}</div>
+                <p className="text-xs sm:text-sm text-muted-foreground">{log.note ?? "No note"} | {log.createdAt.toLocaleString()}</p>
               </div>
             ))}
           </CardContent>
@@ -58,7 +58,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
       <aside className="grid content-start gap-6">
         <StatusForm orderId={order.id} status={order.status} note={order.adminNote} />
         <Card>
-          <CardHeader><CardTitle>Fraud signals</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-lg">Fraud signals</CardTitle></CardHeader>
           <CardContent className="grid gap-3 text-sm">
             <Info label="Fraud score" value={`${order.fraudScore}%`} />
             <Info label="Duplicate" value={order.isDuplicate ? "Yes" : "No"} />
@@ -66,8 +66,8 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
             <Info label="Same IP orders" value={String(order.fraudCheck?.rapidIpOrders ?? 0)} />
             <Info label="Same device orders" value={String(order.fraudCheck?.rapidDeviceOrders ?? 0)} />
             <div>
-              <p className="font-semibold">Reasons</p>
-              <p className="text-muted-foreground">{Array.isArray(order.fraudCheck?.reasons) ? order.fraudCheck.reasons.join(", ") : "Clean"}</p>
+              <p className="font-semibold text-sm">Reasons</p>
+              <p className="text-xs sm:text-sm text-muted-foreground">{Array.isArray(order.fraudCheck?.reasons) ? order.fraudCheck.reasons.join(", ") : "Clean"}</p>
             </div>
           </CardContent>
         </Card>
@@ -78,9 +78,9 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
 
 function Info({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between gap-4 border-b pb-2">
-      <span className="text-muted-foreground">{label}</span>
-      <strong className="text-right">{value}</strong>
+    <div className="flex flex-col sm:flex-row sm:justify-between gap-2 sm:gap-4 border-b pb-2">
+      <span className="text-xs sm:text-sm text-muted-foreground">{label}</span>
+      <strong className="text-xs sm:text-sm text-right break-words">{value}</strong>
     </div>
   );
 }

@@ -34,12 +34,7 @@ export async function LandingPage() {
 
       <section className="product-zone">
         <div className="offer-banner">{content.offerBanner.split("\n").map((line, index) => <Line key={index} text={line} index={index} />)}</div>
-        <div className="mini-label">
-          <span>{content.miniLabelTop}</span>
-          <strong>{content.miniLabelMiddle}</strong>
-          <b>{content.miniLabelBottom}</b>
-        </div>
-        <Image src={productImage} alt={settings.productName} width={360} height={288} priority className="product-img" />
+        <Image src={productImage} alt={settings.productName} width={360} height={288} loading="lazy" className="product-img" />
         <OrderButton text={content.orderButtonText} />
       </section>
 

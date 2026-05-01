@@ -32,14 +32,14 @@ export default async function DashboardPage() {
   return (
     <div className="grid gap-6">
       <div>
-        <h1 className="text-3xl font-black">Dashboard</h1>
-        <p className="text-muted-foreground">Daily sales, conversion quality, and fraud signals.</p>
+        <h1 className="text-2xl sm:text-3xl font-black">Dashboard</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">Daily sales, conversion quality, and fraud signals.</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map(([label, value]) => (
           <Card key={label}>
             <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">{label}</CardTitle></CardHeader>
-            <CardContent><p className="text-2xl font-black">{value}</p></CardContent>
+            <CardContent><p className="text-xl sm:text-2xl font-black">{value}</p></CardContent>
           </Card>
         ))}
       </div>

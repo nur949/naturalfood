@@ -4,7 +4,7 @@ import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YA
 
 export function DashboardChart({ data }: { data: Array<{ date: string; orders: number; revenue: number }> }) {
   return (
-    <div className="h-72 rounded-lg border bg-white p-4">
+    <div className="h-64 sm:h-72 rounded-lg border bg-white p-2 sm:p-4">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data}>
           <defs>
@@ -14,8 +14,8 @@ export function DashboardChart({ data }: { data: Array<{ date: string; orders: n
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="date" />
-          <YAxis />
+          <XAxis dataKey="date" fontSize={12} />
+          <YAxis fontSize={12} />
           <Tooltip />
           <Area type="monotone" dataKey="orders" stroke="#0a5b36" fill="url(#orders)" />
         </AreaChart>

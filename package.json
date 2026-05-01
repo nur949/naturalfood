@@ -24,6 +24,7 @@
     "clsx": "latest",
     "date-fns": "latest",
     "lucide-react": "latest",
+    "mongoose": "^9.6.1",
     "next": "latest",
     "prisma": "^6.19.0",
     "react": "latest",
